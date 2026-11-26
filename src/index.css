@@ -1,0 +1,693 @@
+@import "tailwindcss";
+
+:root {
+  --black: #000000;
+  --black__05: rgba(0, 0, 0, 0.05);
+  --black__10: rgba(0, 0, 0, 0.14);
+  --black__15: rgba(0, 0, 0, 0.22);
+  --black__20: rgba(12, 6, 4, 0.36);
+  --black__30: rgba(12, 6, 4, 0.45);
+  --black__40: rgba(12, 6, 4, 0.56);
+  --black__50: rgba(12, 6, 4, 0.68);
+  --black__66: rgba(12, 6, 4, 0.78);
+  --white: #fff8ef;
+  --white__06: rgba(255, 248, 239, 0.06);
+  --white__10: rgba(255, 248, 239, 0.1);
+  --white__20: rgba(255, 248, 239, 0.2);
+  --white__30: rgba(255, 248, 239, 0.3);
+  --white__50: rgba(255, 248, 239, 0.5);
+  --white__60: rgba(255, 248, 239, 0.6);
+  --white__80: rgba(255, 248, 239, 0.82);
+  --transparent: rgba(255, 248, 239, 0);
+
+  /* Patisserie Caramel, Honey Amber & Toasted Berry Highlights */
+  --coral-250: #ffd4b4;
+  --coral-400: #f5b963;
+  --coral-500: #e8834a;
+  --coral-600: #c76230;
+  --coral-650: #b05024;
+  --coral-500__10: rgba(232, 131, 74, 0.12);
+  --coral-500__50: rgba(232, 131, 74, 0.52);
+  --coral-500__70: rgba(232, 131, 74, 0.72);
+
+  /* Luxury Patisserie Vitrine Cocoa, Espresso & Toasted Walnut Surfaces */
+  --cocoa-200: #d9c5b2;
+  --cocoa-400: #6b4835;
+  --cocoa-500: #22130c;
+  --cocoa-500__30: rgba(34, 19, 12, 0.35);
+  --cocoa-500__80: rgba(34, 19, 12, 0.85);
+  --cocoa-600: #1b0f09;
+  --cocoa-750: #140b07;
+  --cocoa-750__95: rgba(20, 11, 7, 0.95);
+  --espresso-700: #2a1810;
+  --roast-600: #190e09;
+  --roast-850: #0d0704;
+  --roast-950: #080402;
+
+  --display: "Clash Display", "DM Sans", sans-serif;
+  --sans: "DM Sans", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 0.9375rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 3rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--cocoa-500);
+    color: var(--white);
+    font-family: var(--sans);
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(
+        circle at 50% 10%,
+        rgba(245, 185, 99, 0.16) 0%,
+        rgba(232, 131, 74, 0.08) 28%,
+        transparent 56%
+      ),
+      linear-gradient(
+        180deg,
+        var(--cocoa-500) 0%,
+        var(--roast-600) 52%,
+        var(--roast-850) 100%
+      );
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--coral-500);
+    color: var(--roast-950);
+  }
+}
+
+.font-display {
+  font-family: var(--display);
+}
+
+.font-mono-tech {
+  font-family: var(--mono);
+}
+
+.color-coral-500 {
+  color: var(--coral-500);
+}
+
+.color-amber-400 {
+  color: var(--coral-400);
+}
+
+@layer components {
+  /* Seas Geosciences Floating Capsule Header (Patisserie Espresso Glass) */
+  .seas-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 0.75rem 0.75rem;
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    .seas-header {
+      padding: 1rem 1.25rem;
+    }
+  }
+
+  .seas-header__bar {
+    pointer-events: auto;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(20, 11, 7, 0.65);
+    border: 1px solid rgba(255, 224, 189, 0.14);
+    border-radius: var(--radius-lg);
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.45rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 12px 36px rgba(8, 4, 2, 0.55);
+  }
+
+  @media (min-width: 640px) {
+    .seas-header__bar {
+      padding: 0.5rem;
+      gap: 0.75rem;
+    }
+  }
+
+  .seas-pill-btn {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: rgba(18, 9, 5, 0.52);
+    box-shadow: 0 4px 12px var(--black__15),
+      inset 0 0 15px 4px var(--coral-500__70);
+    border: 1px solid rgba(255, 224, 189, 0.22);
+    border-radius: var(--radius-lg);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    padding: 0.55rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  .seas-pill-btn::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 232, 196, 0.38) 48%,
+      rgba(245, 185, 99, 0.22) 56%,
+      transparent 80%
+    );
+    transform: translateX(-125%) skewX(-18deg);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .seas-pill-btn > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .seas-pill-btn svg {
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (min-width: 640px) {
+    .seas-pill-btn {
+      padding: 0.625rem 1.15rem;
+      gap: 0.5rem;
+    }
+  }
+
+  .seas-pill-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.025);
+    border-color: rgba(245, 185, 99, 0.7);
+    box-shadow: 0 10px 26px rgba(8, 4, 2, 0.55),
+      0 0 20px rgba(245, 185, 99, 0.26),
+      inset 0 0 28px 2px var(--coral-500);
+    background-color: rgba(232, 131, 74, 0.2);
+  }
+
+  .seas-pill-btn:hover:not(:disabled)::before {
+    transform: translateX(125%) skewX(-18deg);
+  }
+
+  .seas-pill-btn:hover:not(:disabled) svg {
+    transform: translateX(3px) scale(1.08);
+  }
+
+  .seas-pill-btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.955);
+    box-shadow: 0 2px 8px var(--black__20),
+      inset 0 0 18px 4px var(--coral-500);
+  }
+
+  .seas-pill-btn--ambient::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 1px solid rgba(245, 185, 99, 0.45);
+    animation: pillRingPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    pointer-events: none;
+  }
+
+  .seas-pill-btn:focus-visible,
+  .seas-circle-btn:focus-visible,
+  .seas-btn-interactive:focus-visible,
+  .seas-link-btn:focus-visible {
+    outline: 2px solid var(--coral-400);
+    outline-offset: 2px;
+  }
+
+  /* Seas Circular Glow Arrow Button with Concentric Pulse Ring */
+  .seas-circle-btn {
+    position: relative;
+    cursor: pointer;
+    background: rgba(18, 9, 5, 0.62);
+    box-shadow: 0 0.25rem 0.625rem var(--black__15),
+      inset 0 0 0.75rem 0.25rem var(--coral-500__70);
+    border: 1px solid rgba(255, 224, 189, 0.24);
+    border-radius: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.24s ease;
+  }
+
+  .seas-circle-btn::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 185, 99, 0.65);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .seas-circle-btn svg {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .seas-circle-btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    border-color: var(--coral-400);
+    box-shadow: 0 6px 18px rgba(8, 4, 2, 0.5),
+      0 0 18px rgba(245, 185, 99, 0.3),
+      inset 0 0 28px 2px var(--coral-500);
+  }
+
+  .seas-circle-btn:hover:not(:disabled)::after {
+    opacity: 0.75;
+    transform: scale(1.22);
+  }
+
+  .seas-circle-btn:hover:not(:disabled) svg {
+    transform: scale(1.12);
+  }
+
+  .seas-circle-btn:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  /* Interactive Secondary Buttons, Category Tabs & Segmented Pills */
+  .seas-btn-interactive {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.22s ease,
+      background-color 0.22s ease,
+      color 0.22s ease;
+  }
+
+  .seas-btn-interactive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 22%,
+      rgba(255, 236, 204, 0.24) 50%,
+      transparent 78%
+    );
+    transform: translateX(-125%) skewX(-16deg);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .seas-btn-interactive:hover:not(:disabled) {
+    transform: translateY(-1.5px) scale(1.025);
+    box-shadow: 0 6px 16px rgba(8, 4, 2, 0.42),
+      0 0 14px rgba(245, 185, 99, 0.16);
+  }
+
+  .seas-btn-interactive:hover:not(:disabled)::before {
+    transform: translateX(125%) skewX(-16deg);
+  }
+
+  .seas-btn-interactive:active:not(:disabled) {
+    transform: translateY(1px) scale(0.96);
+  }
+
+  /* Animated Underline Text Button */
+  .seas-link-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    padding-bottom: 2px;
+    transition: color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .seas-link-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--coral-400), var(--coral-500));
+    transform: scaleX(0.35);
+    transform-origin: left center;
+    opacity: 0.65;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  }
+
+  .seas-link-btn:hover:not(:disabled) {
+    transform: translateX(2px);
+    color: var(--coral-400);
+  }
+
+  .seas-link-btn:hover:not(:disabled)::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .seas-link-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Map Pin Pulsing Beacon */
+  .seas-map-pin {
+    cursor: pointer;
+    transition: scale 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.24s ease,
+      border-color 0.22s ease,
+      background-color 0.22s ease;
+  }
+
+  .seas-map-pin:hover {
+    scale: 1.14;
+  }
+
+  .seas-map-pin:active {
+    scale: 0.94;
+  }
+
+  .seas-map-pin--active::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(245, 185, 99, 0.75);
+    animation: pinBeacon 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes pillRingPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.07, 1.24);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.07, 1.24);
+  }
+}
+
+@keyframes pinBeacon {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.95);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes cartPop {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.14) translateY(-2px);
+  }
+  72% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-cart-pop {
+  animation: cartPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scrollHintBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-hint {
+  animation: scrollHintBounce 2s ease-in-out infinite;
+}
+
+/* 3D Perspective Stage & Smooth Compositor Tilt Cards */
+.seas-3d-stage {
+  perspective: 1100px;
+}
+
+.seas-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.seas-card-3d:hover {
+  box-shadow: 0 24px 48px rgba(8, 4, 2, 0.65),
+    0 0 32px rgba(245, 185, 99, 0.14);
+}
+
+.seas-card-3d__lift {
+  transform: translateZ(18px);
+}
+
+@keyframes float3dSlow {
+  0%,
+  100% {
+    transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(900px) rotateX(-2deg) rotateY(2deg) translateY(-6px);
+  }
+}
+
+.seas-float-3d {
+  animation: float3dSlow 7s ease-in-out infinite;
+}
+
+/* Seas Steps Card (Our Values / Artisanal Pillars) */
+.seas-step-card {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(
+      128deg,
+      rgba(245, 185, 99, 0.14) 6.45%,
+      var(--transparent) 45.49%
+    ),
+    linear-gradient(0deg, var(--transparent) -12.26%, rgba(16, 9, 6, 0.58) 93.4%);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.seas-step-card:hover {
+  transform: perspective(800px) translateY(-6px) rotateX(4deg);
+  box-shadow: 0 20px 36px rgba(8, 4, 2, 0.55);
+}
+
+.seas-step-card::before,
+.seas-step-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.seas-step-card::before {
+  border: 1px solid var(--white);
+  opacity: 0.24;
+  mask: linear-gradient(#000, transparent 48%);
+  -webkit-mask: linear-gradient(#000, transparent 48%);
+}
+
+.seas-step-card::after {
+  border: 1px solid var(--coral-500);
+  opacity: 0.55;
+  mask: linear-gradient(168deg, #000, transparent 62%);
+  -webkit-mask: linear-gradient(168deg, #000, transparent 62%);
+}
+
+/* Seas Double-Gradient CTA / Glass Card */
+.seas-cta-card {
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    159deg,
+    rgba(245, 185, 99, 0.08),
+    rgba(22, 12, 8, 0.78),
+    rgba(232, 131, 74, 0.08)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+}
+
+.seas-cta-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--white);
+  opacity: 0.16;
+  mask: linear-gradient(159deg, #000, transparent 48%, #000);
+  -webkit-mask: linear-gradient(159deg, #000, transparent 48%, #000);
+  pointer-events: none;
+}
+
+.seas-cta-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--coral-500);
+  opacity: 0.52;
+  mask: linear-gradient(159deg, #000, transparent 42%, #000 95%);
+  -webkit-mask: linear-gradient(159deg, #000, transparent 42%, #000 95%);
+  pointer-events: none;
+}
+
+/* Seas Glow Image Container */
+.seas-glow-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    rgba(245, 185, 99, 0.16),
+    rgba(20, 11, 7, 0.9)
+  );
+}
+
+.seas-glow-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 248, 239, 0.2);
+  mask: linear-gradient(155deg, #000, transparent 55%, #000);
+  -webkit-mask: linear-gradient(155deg, #000, transparent 55%, #000);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.seas-glow-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--coral-500);
+  opacity: 0.62;
+  mask: linear-gradient(155deg, #000 0%, transparent 45%);
+  -webkit-mask: linear-gradient(155deg, #000 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Side Altimeter Depth Gauge */
+.seas-altimeter {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  mask-image: linear-gradient(
+    transparent 0% 12%,
+    #000 24% 76%,
+    transparent 88%
+  );
+  -webkit-mask-image: linear-gradient(
+    transparent 0% 12%,
+    #000 24% 76%,
+    transparent 88%
+  );
+}
+
+/* Carousel Edge Mask matching .gl-carousel */
+.seas-carousel-mask {
+  mask: linear-gradient(90deg, transparent 1%, #000 6% 94%, transparent 99%);
+  -webkit-mask: linear-gradient(
+    90deg,
+    transparent 1%,
+    #000 6% 94%,
+    transparent 99%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .seas-step-card,
+  .seas-pill-btn,
+  .seas-pill-btn::before,
+  .seas-pill-btn--ambient::after,
+  .seas-circle-btn,
+  .seas-circle-btn::after,
+  .seas-btn-interactive,
+  .seas-btn-interactive::before,
+  .seas-link-btn,
+  .seas-map-pin,
+  .seas-map-pin--active::after,
+  .seas-card-3d,
+  .seas-float-3d,
+  .animate-cart-pop,
+  .animate-scroll-hint {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dulce Tentación — Repostería Artesanal",
+  "description": "Plataforma web de gestión de pedidos y catálogo artesanal de pays para Dulce Tentación en Sopachuy, con especialidad en Pie de Limón.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
